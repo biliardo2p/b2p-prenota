@@ -5,81 +5,238 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Come si usa · Prenota 2P</title>
 <link rel="icon" href="img/logo.png">
+<meta name="theme-color" content="#070d18">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/prenota.css?v=2026112502">
+<link rel="stylesheet" href="css/prenota.css?v=2026120301">
 <style>
+  html{scroll-behavior:smooth}
   .manuale li{margin:.35em 0;line-height:1.35}
+  .manuale h2{scroll-margin-top:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
   .manuale h2 .n{display:inline-block;min-width:1.6em;color:var(--gold)}
   .manuale a{color:var(--home)}
+  .manuale ol,.manuale ul{padding-left:1.3em}
+  .indice{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:6px 0 4px}
+  .indice b{font-family:var(--fh);letter-spacing:.05em;text-transform:uppercase;font-size:17px;color:var(--mute)}
+  .indice ol{margin:6px 0 0;padding-left:1.4em;columns:2 15em;column-gap:24px}
+  .indice li{margin:0 0 .3em;break-inside:avoid}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+  .box.suggerimento{border-color:var(--gold)}
+  .box.suggerimento::before{content:"Suggerimento";display:block;font-family:var(--fh);font-size:14px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+  .colori{list-style:none;padding:0!important}
+  .colori li{display:flex;align-items:center;gap:10px}
+  .colori .c{flex:none;width:28px;height:22px;border-radius:5px}
+  .c.libera{background:var(--libera);border:1px solid var(--ok)}
+  .c.passata{background:#0c241b;box-shadow:inset 0 0 0 1px rgba(34,197,94,.45)}
+  .c.presto{background:repeating-linear-gradient(45deg,#1a2234 0 4px,#121a28 4px 8px)}
+  .c.aperta{background:var(--gold)}
+  .c.confermata{background:var(--pren)}
+  .c.da_confermare{background:var(--pren);box-shadow:inset 0 0 0 2px var(--gold)}
+  .c.mia{background:var(--pren);box-shadow:inset 0 0 0 3px var(--home)}
+  .tasto{display:inline-block;border:1px solid var(--dim);border-radius:6px;padding:0 .4em;background:var(--panel2);font-weight:600;white-space:nowrap}
+  details.faq{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0}
+  details.faq summary{cursor:pointer;font-weight:600;padding:4px 0}
+  details.faq[open] summary{margin-bottom:4px}
+  .su{display:block;text-align:right;font-size:16px;margin-top:6px}
 </style>
 </head>
 <body>
 <header class="testata">
   <img src="img/logo-96.png" alt="" width="44" height="44">
   <div class="titoli"><div class="titolo">Come si usa</div><div class="sotto">Prenota biliardi</div></div>
-  <a class="sotto destra" href="./">← Torna all'app</a>
+  <a class="btn piccolo destra" href="./">← Torna all'app</a>
 </header>
-<main class="wrap manuale">
+<main class="wrap manuale" id="inizio">
 
-<h2><span class="n">1</span>Primo accesso</h2>
+<p>Questa guida spiega passo per passo come prenotare i biliardi del <b>Biliardo Seconda Passione</b> dal telefono, dal tablet o dal computer.
+  La ritrovi sempre toccando il pulsante <span class="tasto">?</span> in alto a destra nell'app.</p>
+
+<div class="indice" role="navigation" aria-label="Indice">
+  <b>Indice</b>
+  <ol>
+    <li><a href="#accesso">Primo accesso</a></li>
+    <li><a href="#schermata">Com'è fatta l'app</a></li>
+    <li><a href="#prenotare">Prenotare un biliardo</a></li>
+    <li><a href="#modificare">Spostare o annullare</a></li>
+    <li><a href="#avversario">Cerco un avversario</a></li>
+    <li><a href="#ospite">Entrare come ospite</a></li>
+    <li><a href="#statistiche">Statistiche</a></li>
+    <li><a href="#profilo">Profilo, password, uscire</a></li>
+    <li><a href="#domande">Domande frequenti</a></li>
+    <li><a href="#direttivo">Per il direttivo</a></li>
+    <li><a href="#novita">Novità</a></li>
+  </ol>
+</div>
+
+<h2 id="accesso"><span class="n">1</span>Primo accesso</h2>
 <ol>
   <li>Apri <b>biliardo2p.github.io/b2p-prenota</b> e tocca <b>«Prima volta? Registrati»</b>.</li>
-  <li>Scrivi nome e cognome, la tua email e una password (almeno 6 caratteri), poi <b>«Invia la richiesta»</b>.</li>
-  <li>Il direttivo controlla che tu sia socio e abilita l'utenza. Poi tocca <b>«Ricontrolla»</b> oppure rientra più tardi.</li>
-  <li>Consiglio: aggiungi l'app alla schermata del telefono (dal menu del browser: «Aggiungi a schermata Home» o «Installa app»).</li>
+  <li>Scrivi nome e cognome, la tua email, una password (almeno 6 caratteri, da ripetere due volte) e il tuo livello di gioco.
+    Spunta «Ho letto l'informativa» e tocca <b>«Invia la richiesta»</b>.</li>
+  <li>Il direttivo controlla che tu sia socio e abilita l'utenza. Poi tocca <b>«Ricontrolla»</b>, oppure rientra più tardi.</li>
+  <li>Le volte successive scrivi email e password e tocca <b>«Entra»</b>. L'app ti tiene collegato: non serve rientrare ogni volta.</li>
 </ol>
+<div class="box suggerimento">Metti l'app sulla schermata del telefono, così la apri come le altre app.
+  <b>Android (Chrome):</b> menu <span class="tasto">⋮</span> → «Aggiungi a schermata Home» o «Installa app».
+  <b>iPhone (Safari):</b> pulsante Condividi <span class="tasto">⬆</span> → «Aggiungi alla schermata Home».</div>
+<a class="su" href="#inizio">↑ Indice</a>
 
-<h2><span class="n">2</span>Prenotare un biliardo</h2>
+<h2 id="schermata"><span class="n">2</span>Com'è fatta l'app</h2>
 <ul>
-  <li>Si può iniziare dalle <b>8</b> alle <b>22</b> e si deve finire entro mezzanotte.</li>
-  <li>Le partite che iniziano <b>prima delle 13</b> si prenotano dalle <b>21 della sera prima</b>; quelle che iniziano <b>dalle 13 alle 22</b>, dalle <b>9 del giorno stesso</b>.
-    In alto scegli <b>Oggi</b> o <b>Domani</b>.</li>
-  <li>Ogni colonna è un biliardo, ogni riga mezz'ora. Tocca uno spazio <b>verde</b> all'ora in cui vuoi iniziare: vengono proposte <b>2 ore</b> (o meno, se dopo c'è già un'altra prenotazione).</li>
-  <li>Si possono segnare anche partite <b>già iniziate o giocate oggi</b> senza prenotare: le caselle degli orari passati sono più scure, con un filo verde.</li>
-  <li>Per cambiare orario o durata <b>trascina</b> il riquadro azzurro (o le sue maniglie in alto e in basso), oppure usa i pulsanti in basso: <b>▲ prima / ▼ dopo</b> e <b>− / +</b>. Si va da 30 minuti a 4 ore. Trascinandolo di lato cambi biliardo.</li>
-  <li>Tocca <b>Avanti</b> e scegli con chi giochi: <b>con un'altra persona</b> (scrivi il nome; se è socio compare tra i suggerimenti; se non lo è spunta «Non è socio»), <b>da solo</b> o <b>cerco un avversario</b>. Poi tocca <b>Prenota</b>.</li>
-  <li>Gli spazi a righe non sono ancora prenotabili; quelli scuri sono passati.</li>
-  <li>Le tue prenotazioni hanno il bordo azzurro. Toccane una per <b>spostarla o cambiarne la durata</b> (finché non è iniziata) o per <b>annullarla</b>.</li>
+  <li><b>In alto</b>: la data di oggi, il tuo nome (toccalo per <b>uscire</b>) e il pulsante <span class="tasto">?</span> che apre questa guida.</li>
+  <li><b>Sotto, le schede</b>:
+    <ul>
+      <li><b>Prenota</b> — la griglia dei biliardi di oggi e di domani.</li>
+      <li><b>Avversari</b> — chi cerca qualcuno con cui giocare (il numero giallo dice quanti sono).</li>
+      <li><b>Statistiche</b> — ore giocate e occupazione dei biliardi.</li>
+      <li><b>Profilo</b> — i tuoi dati, la password, l'informativa privacy.</li>
+      <li><b>Admin</b> — solo per il direttivo.</li>
+    </ul></li>
 </ul>
-
-<h2><span class="n">3</span>Cerco un avversario</h2>
-<ul>
-  <li>Se non conosci ancora nessuno, prenota scegliendo <b>«Cerco un avversario»</b>: indica il tuo livello e, se vuoi, una nota.</li>
-  <li>Lo spazio diventa <b>giallo</b> e compare nella scheda <b>Avversari</b>, dove gli altri soci possono toccare <b>«Gioco io»</b>.</li>
-  <li>Se nessuno si aggiunge, <b>3 ore prima dell'inizio</b> il biliardo si libera da solo. Se preferisci tenerlo, tocca la prenotazione e scegli <b>«Gioco da solo»</b>.</li>
-  <li>Puoi avere una sola richiesta aperta alla volta.</li>
+<p>Nella griglia ogni <b>colonna è un biliardo</b> e ogni <b>riga è mezz'ora</b>. I colori:</p>
+<ul class="colori">
+  <li><span class="c libera"></span><span><b>Verde</b>: libero, si può prenotare.</span></li>
+  <li><span class="c passata"></span><span><b>Verde scuro</b>: libero ma l'orario è già passato (serve per segnare una partita già iniziata).</span></li>
+  <li><span class="c presto"></span><span><b>A righe</b>: non ancora prenotabile (vedi gli orari di apertura qui sotto).</span></li>
+  <li><span class="c aperta"></span><span><b>Giallo</b>: un socio cerca un avversario. Toccalo per giocare con lui.</span></li>
+  <li><span class="c confermata"></span><span><b>Blu</b>: già prenotato.</span></li>
+  <li><span class="c da_confermare"></span><span><b>Bordo giallo</b>: prenotato da un ospite, in attesa di conferma del direttivo.</span></li>
+  <li><span class="c mia"></span><span><b>Bordo azzurro</b>: è una tua prenotazione.</span></li>
 </ul>
+<a class="su" href="#inizio">↑ Indice</a>
 
-<h2><span class="n">4</span>Entrare come ospite</h2>
+<h2 id="prenotare"><span class="n">3</span>Prenotare un biliardo</h2>
+<div class="box"><b>Quando si può prenotare</b>
+  <ul>
+    <li>Le partite si possono iniziare dalle <b>8</b> alle <b>22</b> e devono finire entro <b>mezzanotte</b>.</li>
+    <li>Partite che iniziano <b>prima delle 13</b>: si prenotano dalle <b>21 della sera prima</b>.</li>
+    <li>Partite che iniziano <b>dalle 13 alle 22</b>: si prenotano dalle <b>9 del giorno stesso</b>.</li>
+  </ul></div>
+<ol>
+  <li>Nella scheda <b>Prenota</b> scegli in alto <b>Oggi</b> o <b>Domani</b>.</li>
+  <li>Tocca uno spazio <b>verde</b> sul biliardo e all'ora in cui vuoi iniziare. Compare un riquadro azzurro di <b>2 ore</b>
+    (o meno, se dopo c'è già un'altra prenotazione).</li>
+  <li>Se vuoi cambiare orario o durata:
+    <ul>
+      <li><b>trascina</b> il riquadro su o giù per spostarlo, oppure di lato per cambiare biliardo;</li>
+      <li>trascina le <b>maniglie</b> in alto o in basso per allungarlo o accorciarlo;</li>
+      <li>oppure usa i pulsanti nella barra in basso: <span class="tasto">▲ prima</span> <span class="tasto">▼ dopo</span> per spostarlo di mezz'ora,
+        <span class="tasto">−</span> <span class="tasto">+</span> per la durata (da 30 minuti a 4 ore).</li>
+    </ul></li>
+  <li>Tocca <b>Avanti</b> e scegli con chi giochi:
+    <ul>
+      <li><b>Con un'altra persona</b>: scrivi il nome. Se è socio compare tra i suggerimenti: sceglilo. Se non è socio spunta <b>«Non è socio»</b>.</li>
+      <li><b>Da solo</b>: per allenarti.</li>
+      <li><b>Cerco un avversario</b>: vedi il <a href="#avversario">capitolo 5</a>.</li>
+    </ul></li>
+  <li>Tocca <b>Prenota</b>. La prenotazione compare nella griglia con il bordo azzurro.</li>
+</ol>
+<p>Hai giocato senza prenotare? Puoi segnare anche una partita <b>già iniziata o giocata oggi</b>: tocca gli spazi verde scuro degli orari passati.</p>
+<a class="su" href="#inizio">↑ Indice</a>
+
+<h2 id="modificare"><span class="n">4</span>Spostare o annullare una prenotazione</h2>
+<ol>
+  <li>Tocca la tua prenotazione (quella con il bordo azzurro).</li>
+  <li>Scegli:
+    <ul>
+      <li><b>«Sposta o cambia durata»</b>: sposta o allunga il riquadro come quando prenoti, poi tocca <b>«Salva la modifica»</b>.
+        Si può fare finché la partita non è iniziata.</li>
+      <li><b>«Annulla la prenotazione»</b>: libera il biliardo per gli altri. Se non puoi più venire, annulla: è una cortesia verso tutti.</li>
+    </ul></li>
+</ol>
+<a class="su" href="#inizio">↑ Indice</a>
+
+<h2 id="avversario"><span class="n">5</span>Cerco un avversario</h2>
+<p>Sei nuovo o oggi non hai con chi giocare? Chiedi un avversario agli altri soci.</p>
+<ol>
+  <li>Prenota come al solito e, dopo <b>Avanti</b>, scegli <b>«Cerco un avversario»</b>. Indica il tuo livello e, se vuoi, una nota
+    (per esempio «sono nuovo, cerco una partita tranquilla»).</li>
+  <li>Lo spazio diventa <b>giallo</b> e compare nella scheda <b>Avversari</b>.</li>
+  <li>Quando un socio tocca <b>«Gioco io»</b>, la partita è fissata e il riquadro diventa blu con i due nomi.</li>
+</ol>
 <ul>
-  <li>Chi non è registrato, o usa il tablet della sala, tocca <b>«Entra come ospite»</b> nella pagina di accesso.</li>
-  <li>L'ospite vede quali biliardi sono occupati (senza i nomi) e prenota scrivendo il proprio nome e quello dell'avversario.</li>
+  <li>Se nessuno si aggiunge, <b>3 ore prima dell'inizio</b> la richiesta scade e il biliardo si libera da solo.
+    Per questo bisogna chiedere con almeno 3 ore di anticipo.</li>
+  <li>Vuoi tenere comunque il biliardo? Tocca la tua richiesta e scegli <b>«Gioco da solo»</b>.</li>
+  <li>Puoi avere <b>una sola richiesta aperta</b> alla volta.</li>
+</ul>
+<p><b>Vuoi giocare con chi cerca?</b> Apri la scheda <b>Avversari</b> (o tocca uno spazio giallo nella griglia) e tocca <b>«Gioco io»</b>.</p>
+<a class="su" href="#inizio">↑ Indice</a>
+
+<h2 id="ospite"><span class="n">6</span>Entrare come ospite</h2>
+<ul>
+  <li>Chi non è registrato, o usa il <b>tablet della sala</b>, tocca <b>«Entra come ospite»</b> nella pagina di accesso.</li>
+  <li>L'ospite vede quali biliardi sono occupati (senza i nomi) e prenota scrivendo il proprio nome e quello dell'avversario
+    (oppure spunta «Gioco da solo»).</li>
   <li>La prenotazione occupa subito il biliardo ma resta <b>da confermare</b>: la conferma il direttivo.</li>
+  <li>Per passare all'accesso da socio, tocca <b>«Ospite»</b> in alto a destra e poi <b>«Login / Registrati»</b>.</li>
 </ul>
+<a class="su" href="#inizio">↑ Indice</a>
 
-<h2><span class="n">5</span>Profilo e password</h2>
+<h2 id="statistiche"><span class="n">7</span>Statistiche</h2>
 <ul>
-  <li>Nella scheda <b>Profilo</b> puoi cambiare il tuo livello di gioco.</li>
-  <li>Hai dimenticato la password? Nella pagina di accesso scrivi la tua email e tocca <b>«Password dimenticata?»</b>: ti arriva un'email per sceglierne una nuova (guarda anche nella posta indesiderata).</li>
+  <li>Nella scheda <b>Statistiche</b> scegli in alto <b>Circolo</b> o <b>Le mie</b>, poi <b>Settimana</b>, <b>Mese</b> o <b>Anno</b>;
+    con <span class="tasto">◀</span> <span class="tasto">▶</span> passi al periodo precedente o successivo.</li>
+  <li><b>Circolo</b> mostra solo numeri complessivi, senza nomi: ore prenotate, occupazione dei biliardi, uso di ogni biliardo,
+    tipo di partite, giorni e ore più frequentati.</li>
+  <li><b>Le mie</b> le vedi solo tu: ore giocate, su quali biliardi, quando giochi, con quali avversari e come vanno le tue richieste «Cerco avversario».</li>
+  <li>Passa sopra (o tocca) un grafico per vedere i valori. <b>«Scarica CSV»</b> salva i dati del periodo in un file che si apre con Excel.</li>
 </ul>
+<a class="su" href="#inizio">↑ Indice</a>
 
-<h2><span class="n">6</span>Per il direttivo</h2>
+<h2 id="profilo"><span class="n">8</span>Profilo, password, uscire</h2>
 <ul>
-  <li>Gli amministratori vedono la scheda <b>Admin</b>: in alto le <b>prenotazioni da ospite da confermare</b> (Apri → Conferma o Annulla), poi i nuovi soci da approvare (<b>Approva</b> o <b>Rifiuta</b>).</li>
+  <li>Nella scheda <b>Profilo</b> puoi cambiare il tuo <b>livello di gioco</b> (poi tocca <b>Salva</b>).</li>
+  <li><b>Cambia password</b>: ti arriva un'email con il collegamento per sceglierne una nuova.</li>
+  <li><b>Password dimenticata?</b> Nella pagina di accesso scrivi la tua email e tocca <b>«Password dimenticata?»</b>:
+    ti arriva un'email per sceglierne una nuova. Guarda anche nella posta indesiderata.</li>
+  <li><b>Uscire</b>: tocca il tuo nome in alto a destra e poi <b>«Esci»</b> (oppure il pulsante «Esci» nel Profilo).
+    Fallo sempre se usi un telefono o un computer non tuo.</li>
+  <li>Per correggere il nome o cancellare i tuoi dati, scrivi al direttivo. Trovi i dettagli nell'<a href="privacy.html">informativa privacy</a>.</li>
+</ul>
+<a class="su" href="#inizio">↑ Indice</a>
+
+<h2 id="domande"><span class="n">9</span>Domande frequenti</h2>
+<details class="faq"><summary>Tocco uno spazio ma non succede niente.</summary>
+  <p>Probabilmente è <b>a righe</b>: non è ancora prenotabile. Le partite del mattino si aprono alle 21 della sera prima,
+    quelle del pomeriggio e della sera alle 9 del giorno stesso.</p></details>
+<details class="faq"><summary>Dice che lo spazio potrebbe essere già occupato.</summary>
+  <p>Un altro socio ha prenotato lo stesso orario un attimo prima di te. La griglia si aggiorna da sola: scegli un altro orario o un altro biliardo.</p></details>
+<details class="faq"><summary>Non trovo il mio avversario tra i suggerimenti.</summary>
+  <p>Forse non è ancora registrato: scrivi comunque il suo nome e spunta <b>«Non è socio»</b>.</p></details>
+<details class="faq"><summary>«Hai già una partita in quell'orario».</summary>
+  <p>Tu (o il tuo avversario) avete già un'altra prenotazione che si sovrappone. Controlla la griglia: le tue hanno il bordo azzurro.</p></details>
+<details class="faq"><summary>Non riesco più a spostare la mia prenotazione.</summary>
+  <p>Una partita già iniziata non si può più spostare né allungare. Puoi solo annullarla, oppure prenotare un'altra mezz'ora subito dopo.</p></details>
+<details class="faq"><summary>Ho detto «Gioco io» ma non posso più venire.</summary>
+  <p>Avvisa il socio che aveva chiesto l'avversario: può annullare lui la prenotazione, oppure può farlo il direttivo.</p></details>
+<details class="faq"><summary>La griglia non si aggiorna o vedo dati vecchi.</summary>
+  <p>Controlla di essere collegato a internet e ricarica la pagina. Se tieni l'app aperta in molte schede del browser, chiudi quelle che non usi.</p></details>
+<details class="faq"><summary>«Utenza sospesa: contatta il direttivo».</summary>
+  <p>Il direttivo ha sospeso l'utenza: parlane con il direttivo, che può riattivarla.</p></details>
+<a class="su" href="#inizio">↑ Indice</a>
+
+<h2 id="direttivo"><span class="n">10</span>Per il direttivo</h2>
+<ul>
+  <li>Gli amministratori vedono la scheda <b>Admin</b>: in alto le <b>prenotazioni da ospite da confermare</b> (Apri → Conferma o Annulla),
+    poi i nuovi soci da approvare (<b>Approva</b> o <b>Rifiuta</b>), poi l'elenco dei soci.</li>
   <li>Il badge <b>«nuovo socio»</b> lo assegna l'amministratore: nella scheda del socio scegli fino a quando mostrarlo (vuoto: nessun badge).</li>
   <li><b>Padrino</b>: il socio vede un avviso quando un nuovo socio cerca un avversario.</li>
   <li><b>Sospendi</b> impedisce al socio di prenotare; <b>Riattiva</b> lo riabilita.</li>
-  <li>Un amministratore può annullare qualsiasi prenotazione (per esempio per una gara).</li>
-  <li><b>Conservazione dei dati</b> (in fondo alla scheda Admin): «Togli i nomi dalle prenotazioni vecchie» lascia le prenotazioni per le statistiche ma senza nomi (proposta: dopo 24 mesi, come scritto nell'informativa). «Cancella», nella scheda di un socio uscito, annulla le sue prenotazioni future, toglie il suo nome da quelle passate e cancella la scheda; poi elimina anche la sua utenza nella console Firebase → Authentication.</li>
-  <li><b>Statistiche</b> (scheda <b>Statistiche</b>, per tutti i soci): in alto scegli <b>Circolo</b> o <b>Le mie</b>, poi <b>Settimana</b>, <b>Mese</b> o <b>Anno</b>, e scorri i periodi con ◀ ▶. <b>Circolo</b> mostra solo numeri complessivi, senza nomi: ore prenotate e occupazione dei biliardi, andamento, uso di ogni biliardo, tipo di partite, giorni e ore più frequentati. <b>Le mie</b> la vedi solo tu: ore giocate, su quali biliardi, quando giochi, con quali avversari e come vanno le tue richieste «Cerco avversario». Passa sopra (o tocca) un grafico per vedere i valori. <b>Scarica CSV</b> salva i dati del periodo in un file che si apre con Excel.</li>
+  <li>Un amministratore può annullare qualsiasi prenotazione (per esempio per una gara): tocca la prenotazione → <b>«Annulla (amministratore)»</b>.</li>
+  <li><b>Conservazione dei dati</b> (in fondo alla scheda Admin): «Togli i nomi dalle prenotazioni vecchie» lascia le prenotazioni per le statistiche
+    ma senza nomi (proposta: dopo 24 mesi, come scritto nell'informativa). «Cancella», nella scheda di un socio uscito, annulla le sue prenotazioni
+    future, toglie il suo nome da quelle passate e cancella la scheda; poi elimina anche la sua utenza nella console Firebase → Authentication.</li>
 </ul>
+<a class="su" href="#inizio">↑ Indice</a>
 
-<h2 id="novita"><span class="n">7</span>Novità</h2>
+<h2 id="novita"><span class="n">11</span>Novità</h2>
 <ul>
-  <li><b>24 novembre 2026</b> — Tolte le partite programmate: per trovare un avversario si usa «Cerco un avversario» nella prenotazione.</li>
+  <li><b>3 dicembre 2026</b> — Nuovo pulsante <span class="tasto">?</span> in alto a destra, sempre visibile, che apre questa guida. Guida riscritta con indice, colori della griglia e domande frequenti.</li>
   <li><b>25 novembre 2026</b> — Finestra di prenotazione sistemata sul telefono.</li>
   <li><b>25 novembre 2026</b> — Tocca il tuo nome in alto a destra per uscire; chi è entrato come ospite trova lì «Login / Registrati».</li>
+  <li><b>24 novembre 2026</b> — Tolte le partite programmate: per trovare un avversario si usa «Cerco un avversario» nella prenotazione.</li>
   <li><b>24 novembre 2026</b> — Il badge «nuovo socio» non si assegna più da solo all'approvazione: lo decide l'amministratore.</li>
   <li><b>24 novembre 2026</b> — I nomi vengono scritti sempre con le iniziali maiuscole (Mario Rossi), comunque li si digiti.</li>
   <li><b>24 novembre 2026</b> — Nuova scheda <b>Statistiche</b> per tutti i soci: «Circolo» senza nomi e «Le mie» con ore, biliardi e avversari.</li>
@@ -93,6 +250,7 @@
   <li><b>19 novembre 2026</b> — Orari dalle 8 alle 22 con prenotazioni del mattino dalla sera prima; durata da 30 minuti a 4 ore, si sposta e si allunga trascinando; avversario scritto a mano; accesso da ospite.</li>
   <li><b>19 novembre 2026</b> — Prima versione.</li>
 </ul>
+<a class="su" href="#inizio">↑ Indice</a>
 </main>
 </body>
 </html>

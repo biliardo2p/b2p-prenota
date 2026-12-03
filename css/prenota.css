@@ -168,3 +168,8 @@ dialog{max-height:calc(100dvh - 24px);overflow:auto}
   .testata .sotto{font-size:15px}
   #utente{white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis;padding:6px}
 }
+/* pulsante «?» in alto a destra: apre la guida (manuale.html) */
+.aiuto{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  border:2px solid var(--gold);color:var(--gold);font-family:var(--fh);font-weight:700;font-size:21px;line-height:1;text-decoration:none}
+.aiuto:hover,.aiuto:focus-visible{background:var(--gold);color:#111;outline:none}
+@media (max-width:480px){.aiuto{width:34px;height:34px;font-size:19px}}

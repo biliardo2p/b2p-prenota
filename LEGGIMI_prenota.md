@@ -20,7 +20,7 @@ Ha in comune con loro solo lo stack (sito statico, JavaScript classico, Firebase
 
 ```
 index.html               pagina unica dell'app
-manuale.html             istruzioni per i soci
+manuale.html             guida per i soci (indice, colori della griglia, domande frequenti, novità); si apre dal pulsante «?» in alto a destra e da «Come si usa» nel Profilo
 statistiche.html         solo rimando ai vecchi collegamenti: apre la scheda Statistiche dell'app (./#statistiche)
 privacy.html             informativa privacy (artt. 13-14 GDPR); le parti evidenziate «da-completare» le compila il direttivo
 manifest.webmanifest     app installabile "Prenota 2P" (scope /b2p-prenota/)
@@ -133,6 +133,9 @@ scritture), quindi non tocca mai il database vero. Le regole non si possono prov
 
 ## Storia delle versioni
 
+- **2026-12-03** — Pulsante **«?»** in alto a destra (`a.aiuto` in `index.html`, stile in `css/prenota.css`), sempre visibile
+  anche nella pagina di accesso e per gli ospiti: apre `manuale.html`. Guida riscritta: indice, com'è fatta l'app,
+  colori della griglia, spostare/annullare, Statistiche per tutti, domande frequenti. Regole invariate.
 - **2026-11-25 (3)** — Icona per Android (maskable) ingrandita: il logo occupa quasi tutto il cerchio come nelle altre app
   del circolo; icone richiamate con `?v=3`.
 - **2026-11-25 (2)** — Corretta la finestra di prenotazione sul telefono: lo stile delle statistiche (classe `.colonna`)
